@@ -25,6 +25,12 @@
 #-thread-support
 (error "This implementation is unsupported.")
 
+;; Allegro's REQUIRE-only module as a preloaded system, so ASDF can stamp the :require dependency below
+#+allegro
+(let ((module #+(and allegro (version>= 9)) "smputil" #+(and allegro (not (version>= 9))) "process"))
+  (require module)
+  (asdf:register-preloaded-system module))
+
 (defsystem :bordeaux-threads
   :author "Stelian Ionescu <sionescu@cddr.org>"
   :licence "MIT"
